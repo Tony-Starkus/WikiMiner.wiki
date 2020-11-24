@@ -32,8 +32,77 @@ $ su - hadoop_user
 2. You can find hadoop v1.2.0 in the utils/ folder.
 3. Setup environment variables for Hadoop by adding this to .bashrc file. Change HADOOP_HOME value accordingly to your path.
 ```bash
-# Hadoop-related environment variables
 export HADOOP_HOME=/usr/local/hadoop
-# Add Hadoop bin/ directory to PATH
 export PATH= $PATH:$HADOOP_HOME/bin
+```
+4. Change the file conf/hadoop-env.sh on the line that export HAVA_HOME accordingly to the java path on your computer.
+```bash
+# export JAVA_HOME=/usr/lib/j2sdk1.5-sun
+```
+5. Create a tmp folder for Hadoop
+```bash
+$ sudo mkdir -p /app/hadoop/tmp
+$ sudo chown hduser:hadoop /app/hadoop/tmp
+$ sudo chmod 750 /app/hadoop/tmp
+```
+6. In the conf/ folder, edit the following files (paste between tag <configuration>).
+**core-site.xml**
+```bash
+<property>
+    <name>hadoop.tmp.dir</name>
+    <value>/app/hadoop/tmp</value>
+    <description>A base for other temporary directories.</description>
+</property>
+
+<property>
+    <name>fs.default.name</name>
+    <value>hdfs://localhost:54310</value>
+    <description>The name of the default file system.  A URI whose
+    scheme and authority determine the FileSystem implementation.  The
+    uri's scheme determines the config property (fs.SCHEME.impl) naming
+    the FileSystem implementation class.  The uri's authority is used to
+    determine the host, port, etc. for a filesystem.</description>
+</property>
+```
+
+**mapred-site.xml**
+```bash
+<property>
+<name>mapred.job.tracker</name>
+    <value>localhost:54311</value>
+    <description>The host and port that the MapReduce job tracker runs
+    at.  If "local", then jobs are run in-process as a single map
+    and reduce task.
+    </description>
+</property>
+```
+
+**hdfs-site.xml**
+```bash
+<property>
+    <name>dfs.replication</name>
+    <value>1</value>
+    <description>Default block replication.
+    The actual number of replications can be specified when the file is created.
+    The default is used if replication is not specified in create time.
+    </description>
+</property>
+```
+7. Format HDFS file (run this command only once). Change the path accordingly to the hadoop path on your computer.
+```bash
+$ /usr/local/hadoop/bin/hadoop namenode –format
+```
+
+# Starting single-node cluster
+1. Before start, give required permissions to the directory.
+```bash
+$ sudo chmod -R 777 /usr/local/hadoop
+```
+2. Start hadoop.
+```bash
+$ /usr/local/hadoop/bin/start-all.sh
+```
+3. To stop hadoop.
+```bash
+$ /usr/local/hadoop/bin/stop-all.sh
 ```
