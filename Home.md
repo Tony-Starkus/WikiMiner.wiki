@@ -5,3 +5,5 @@ Follow these guides in order.
 
 1. Configure Java.
 2. Configure Hadoop.
+3. Obtaining wikipedia data.
+4. Installing the java api.
