@@ -7,3 +7,5 @@ Follow these guides in order.
 2. Configure Hadoop.
 3. Obtaining wikipedia data.
 4. Installing the java api.
+5. Using WikiMiner Java.
+6. Using WikiMiner Python.
