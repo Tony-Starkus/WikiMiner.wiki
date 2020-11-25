@@ -6,7 +6,7 @@ WikiMiner Java program is based on [this algorithm](https://github.com/dnmilne/w
 # Set up the variables
 In the main file, you need to set up these variables.
 | Variables  |  Type  |  Description  |
-| ------------------- | ------------------- |
+| ------------------- | ------------------- | ------------------- |
 |  outputDir |  String |  Path to directory where the generated files will be saved |
 |  conf |  WikipediaConfiguration | This variable load an File that requires the path to the wikipedia configuration template |
 
