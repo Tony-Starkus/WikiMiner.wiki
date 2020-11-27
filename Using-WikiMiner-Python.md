@@ -49,5 +49,5 @@ You need to set some variables here.
 |  path_to_sample |  String | Path to where is the numpy matrix file. |
 |  path_to_colection |  String | Path to where is the files containing the set os id's for train and test. See **Prepare data- Item 3** to know how to create these files. |
 
-# Output
+## Output
 The program will create a text file containing info about the model. The file will be saved on the path that you defined on the path_to_colection variable.
