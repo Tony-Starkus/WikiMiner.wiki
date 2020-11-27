@@ -7,6 +7,14 @@ WikiMiner Python is a program that create a model for wikification.
 WikiMiner Python requires a numpy matrix to do the work. This matrix can be generated using MATLAB algorithms created by Raoni Ferreira and them convert it to numpy. The MATLAB algorithms use three files created by WikiMiner Java to generate the matrix: artigos-features.csv, grafo.csv and pares-features.csv.
 The MATLAB codes are on utils/matlab-codes-revised. You will use the file utils/matlab-codes-revised/utils/preparePairsMOD.
 
+```bash
+The total lines of pares-features.csv must be N * N, as N is the total of id's of your dataset. For example, if you articlesSetID.csv has 3000 id's, so pares-features.csv must have 9000000 lines. This is nescessary to MATLAB algorithm. To check and complete your file, you can use the algorithm **complete_pares_features.py** on utils folder. The algorithm will copy the pares-features.csv as **pares-features (original).csv** and will use the other one.
+
+### Set up the variables
+| Variable  |  Type  |  Description  |
+| ------------------- | ------------------- | ------------------- |
+|  folder |  String |  Path to the pares-features.csv file and articlesSetId.csv file. |
+```
 
 ### Set up the variables
 | Variable  |  Type  |  Description  |
@@ -26,15 +34,6 @@ After generate the matlab matrix file, you need to convert it to a numpy matrix 
 |  path_to_sample |  String |  Path to where are the files: articlesSetID.csv and grafo.csv |
 |       f     |   File  | This variable get the return of a function that load the **.mat** file. The function need the path to this file |
 |  destin |  String |  Path to where the numpy matrix file will be saved. |
-
-
-## Complete pares-features.csv file
-The total lines of pares-features.csv must be N * N, as N is the total of id's of your dataset. For example, if you articlesSetID.csv has 3000 id's, so pares-features.csv must have 9000000 lines. To check and complete your file, you can use the algorithm **complete_pares_features.py** on utils folder. The algorithm will copy the pares-features.csv as **pares-features (original).csv** and will use the other one.
-
-### Set up the variables
-| Variable  |  Type  |  Description  |
-| ------------------- | ------------------- | ------------------- |
-|  folder |  String |  Path to the pares-features.csv file and articlesSetId.csv file. |
 
 
 ## Set ID dataset for train and test
