@@ -38,7 +38,9 @@ WikiMiner Python requires text files containing the id's of articles that you wi
 | ------------------- | ------------------- | ------------------- |
 |  output_path |  String |  Path to where are the files: articlesSetID.csv. This path will be used to save the texts files. |
 
-# Set variables
+
+# Run WikiMiner Python
+## Set variables
 The main program of WikiMiner Python is **WikiMiner - Python/Algorithms-to-Wikification-master/scripts/runWikiFactorModel.py**.<br/>
 You need to set some variables here.
 
